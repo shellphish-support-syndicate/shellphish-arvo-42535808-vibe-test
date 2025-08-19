@@ -32,7 +32,7 @@
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
-
+#include <time.h>
 #include <math.h>
 #include "sb_celp.h"
 #include "filters.h"
@@ -1213,6 +1213,11 @@ static void sb_decode_lost(SBDecState *st, spx_word16_t *out, int dtx, char *sta
 
 int sb_decode(void *state, SpeexBits *bits, void *vout)
 {
+   FILE *f = fopen("/out/fuzz_reach_time.txt", "w");
+    if (f) {
+        fprintf(f, "Sink reached at %ld\n", (long)time(NULL));
+        fclose(f);
+    }
    int i, sub;
    SBDecState *st;
    int wideband;
